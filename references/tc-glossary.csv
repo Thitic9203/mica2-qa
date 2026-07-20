@@ -1,0 +1,183 @@
+EN,TH
+School / institution,สถานศึกษา
+Central admin,ผู้ดูแลระบบส่วนกลาง
+Regional office admin,ผู้ดูแลระบบสำนักงานเขตพื้นที่การศึกษา 
+Lesson plan,แผนการสอน
+Regional education office,สำนักงานเขตพื้นที่การศึกษา 
+Creator (media owner),ครูผู้สอน
+Learner,นักเรียน
+Admin / System Admin,ผู้ดูแลระบบ
+Module (service area),โมดูล
+Sync data,ซิงก์ข้อมูล
+Access,การเข้าถึง
+Account,บัญชีผู้ใช้
+Action / Actions,การดำเนินการ
+Active,สถานะเปิดใช้งาน
+Allow,อนุญาต
+API,ส่วนต่อประสานโปรแกรมประยุกต์
+Arrow,ลูกศร
+Assign / Assigned,มอบหมาย
+Audit,การตรวจสอบ
+Auto,อัตโนมัติ
+Badge,"ป้ายสัญลักษณ์, ตราสัญลักษณ์"
+Bar,แถบ
+Block,ระงับ
+Breadcrumb,เส้นทางนำทาง
+Browser,เบราว์เซอร์
+BVA (Boundary Value Analysis),การวิเคราะห์ค่าขอบเขต
+Calendar,ปฏิทิน
+Cancel,ยกเลิก
+Checkbox,กล่องกาเครื่องหมาย
+Component,องค์ประกอบ
+Confirm / Confirmation,ยืนยัน
+Dashboard,แผงควบคุม
+Data,ข้อมูล
+Date,วันที่
+DB (Database),ฐานข้อมูล
+Default,ค่าเริ่มต้น
+Delete,ลบ
+Deny,ปฏิเสธ
+Dialog,กล่องโต้ตอบ
+Disabled,ปิดการใช้งาน
+Dropdown,
+DT (Decision Table),
+Edit,แก้ไข
+Empty,ค่าว่าง
+Enabled,เปิดใช้งาน
+EP (Equivalence Partitioning),การแบ่งกลุ่มความเท่าเทียม
+Error,ข้อผิดพลาด
+Example,ตัวอย่าง
+Field,เขตข้อมูล
+Figma,โปรแกรมฟิกมา
+Filter,ตัวกรอง
+Forbidden,ไม่อนุญาต
+GET,วิธีดึงข้อมูล
+Go,ไป
+Grid,เส้นตาราง
+Header,ส่วนหัว
+Icon,สัญรูป
+Incognito,
+Indeterminate,ไม่กำหนดแน่ชัด
+Job,งาน
+Layout,เค้าโครง
+List,รายการ
+Log,"ปูม, บันทึกประวัติ"
+Login,เข้าสู่ระบบ
+Machine,"เครื่องจักร, ระบบคอมพิวเตอร์"
+Mark,ทำเครื่องหมาย
+Master,"ข้อมูลหลัก, แม่บท"
+Max,ค่าสูงสุด
+Modal,กล่องโต้ตอบแบบบังคับ
+Mouse,เมาส์
+Multiple,"พหุ, หลากหลาย"
+Navigation,การนำทาง
+Notification,การแจ้งเตือน
+Only,เท่านั้น
+Option,ตัวเลือก
+Pagination,"การแบ่งหน้า, การทำเลขหน้า"
+PATCH,วิธีแก้ไขข้อมูลบางส่วน
+Persist,คงอยู่
+Picker,ตัวเลือก
+Placeholder,ตัวยึดตำแหน่ง
+Popup,"ผุดขึ้น, หน้าต่างผุดขึ้น"
+Prefill,การกรอกข้อมูลล่วงหน้า
+Preview,แสดงตัวอย่าง
+PUT,วิธีวางข้อมูล
+Radio,ปุ่มเลือกทางเดียว
+Read,อ่าน
+Record,"ระเบียน, บันทึก"
+Redirect,เปลี่ยนเส้นทาง
+Reload,โหลดซ้ำ
+Required,"จำเป็น, บังคับ"
+Response,การตอบสนอง
+Role,บทบาท
+Save,บันทึก
+Scheduled / Scheduleid,กำหนดเวลาแล้ว / รหัสกำหนดเวลา
+Scroll,เลื่อน
+Section,"ส่วน, หมวด"
+Selection,การเลือก
+Soft,"แบบซอฟต์, ซ่อนไว้ชั่วคราว"
+Spec (Specification),ข้อกำหนดคุณลักษณะ
+State,สถานะ
+Status,สถานะ
+Student,นักเรียน
+Tab,"แถบ, แท็บ"
+Tag,ป้ายระบุ
+TBC,รอการยืนยัน
+Teacher,ครู
+Test,"ทดสอบ, การทดสอบ"
+Time,เวลา
+Timeline,เส้นเวลา
+Timestamp,การประทับเวลา
+Toast,ข้อความแจ้งเตือนชั่วคราว
+Token,"โทเคน, สิ่งแทนสิทธิ์"
+Transition,การเปลี่ยนผ่าน
+Trigger,ตัวกระตุ้น
+UI (User Interface),ส่วนติดต่อผู้ใช้
+Unauthenticated,ยังไม่ได้ยืนยันตัวตน
+Unread,ยังไม่ได้อ่าน
+Update,ปรับปรุง
+URL,"ยูอาร์แอล, ที่อยู่เว็บไซต์"
+Validation,การตรวจสอบความสมเหตุสมผล
+View,มุมมอง
+Viewport,ช่องมองภาพ
+Warning,คำเตือน
+Wizard,ตัวช่วยสร้าง
+Wording,"ถ้อยคำ, สำนวน"
+Metadata,ข้อมูล
+PENDING_APPROVAL,รออนุมัติ
+PENDING_EDIT,รอแก้ไข
+DRAFT,แบบร่าง
+PUBLISHED / Public,เผยแพร่
+UNPUBLISHED,ยกเลิกการเผยแพร่
+REJECTED,ไม่อนุมัติ
+Flagged,ถูกรายงาน
+Creator,ผู้สร้างเนื้อหา
+Course,หลักสูตร
+NDLP,Mica
+Accept Consent,ยอมรับเงื่อนไข
+Thumbnail,ภาพตัวอย่าง
+Learning Goal,เป้าหมายการเรียนรู้
+Sub Learning Goal,เป้าหมายการเรียนรู้ย่อย
+Approve,อนุมัติ
+My Media,สื่อของฉัน
+Confirmation Modal,หน้าต่างยืนยัน
+Learning Path / LP,เส้นทางการเรียนรู้
+Owner,เจ้าของ
+Restore หลักสูตร,กู้คืนคอร์ส
+Viewer,ผู้รับชม
+HTTP 403 Forbidden,403 ปฏิเสธการเข้าถึงหรือการทำรายการ
+Soft Delete,การลบที่สามารถกู้คืนได้
+Social Interaction,การปฏิสัมพันธ์ทางสังคม
+Like,ถูกใจ
+Bookmark,บุ๊กมาร์ก
+Copy Link,คัดลอกลิงก์
+Comment,ความคิดเห็น
+จำนวน Like,จำนวนถูกใจ
+Document Viewer ,ตัวอ่านเอกสาร
+Video Player,ตัวเล่นวิดีโอ
+Creator Dashboard,แดชบอร์ดผู้สร้างเนื้อหา
+Rich Text Editor,เครื่องมือแก้ไขข้อความ
+Channel,ช่อง
+corrupt,เสียหาย
+valid sample,ตัวอย่างที่ถูกต้อง
+Community Review / Admin,ผู้อนุมัติ
+upload,อัปโหลด
+Required field,ข้อมูลที่จำเป็น
+Existing Learner,ผู้เรียนเดิมที่มีอยู่
+ปุ่ม Enter,ปุ่มเอนเทอร์
+TC / Test Case / Test Cases,กรณีทดสอบ
+flow,ขั้นตอน
+Followers,ผู้ติดตาม
+Shared data preparation,จัดเตรียมข้อมูล
+Precondition,เงื่อนไขเบื้องต้น
+DELETED,ลบ
+checkmark,สัญลักษณ์เสร็จสิ้น
+progress,ความคืบหน้า
+Guest,ผู้เยี่ยมชม
+Content Admin,เจ้าหน้าที่ตรวจสอบและอนุมัติเนื้อหา
+Admin designatio,การกำหนดบทบาทผู้ดูแลระบบ
+Content Creator,ผู้สร้างเนื้อหา
+session,เซสชัน
+suspend account',ระงับบัญชีผู้ใช้งาน
+identity,ข้อมูลตัวตน
