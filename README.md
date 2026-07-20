@@ -12,6 +12,86 @@ Open this folder in **Claude Code** and trust the project. The SessionStart hook
 
 Before first use, fill in [`references/mica2-project-guide.md`](references/mica2-project-guide.md) with the real Jira domain/key, board, Confluence space, Figma file, Qase project, test-env URLs, etc. — the skills read that file instead of asking every session.
 
+---
+
+## 🧑‍🔧 สำหรับคนที่จะมา custom skill (เริ่มต้นยังไง)
+
+### 1. โครงสร้างไฟล์ที่ต้องรู้จัก
+
+```
+skills/helix/SKILL.md              ← router skill — ตัวเข้าประตูหลัก แสดงเมนู 5 ตัวเลือก
+skills/deprecated/<name>/WORKFLOW.md  ← ตัว workflow จริงของแต่ละ skill
+                                       (ชื่อโฟลเดอร์ "deprecated" แต่ไฟล์ยัง active — 
+                                        helix route มาที่นี่ อย่าสับสนกับ skills/in-progress/)
+skills/in-progress/                ← ที่พักของ skill ที่ยังไม่พร้อมปล่อยใช้จริง
+commands/helix.md                  ← เมนูหลักที่ user เห็นตอนพิมพ์ /helix
+commands/<workflow>.md             ← 1 ไฟล์ต่อ 1 คำสั่ง (/tc-fe-prep, /retest-bug, ...)
+references/                        ← กฎ/ฟอร์แมตที่ skill หลายตัวใช้ร่วมกัน (ลิงก์ไป ไม่ copy-paste)
+references/mica2-project-guide.md  ← ข้อมูล project จริง (Jira/Confluence/Figma/env ฯลฯ) — ไฟล์เดียวที่ใส่ข้อมูลจริงได้
+```
+
+**กฎทอง:** ไฟล์ใต้ `skills/` `references/` `commands/` (ยกเว้น `mica2-project-guide.md`) ต้อง **generic เสมอ** — ห้ามใส่ URL/account/ID จริงของโปรเจกต์ตรงๆ ใช้ placeholder แทน เช่น `{ISSUE_KEY}` `{JIRA_DOMAIN}` `{PORTAL}` (ดูตัวอย่างที่อนุญาต/ห้ามเต็มๆ ที่ [`references/portable-content.md`](references/portable-content.md)) ข้อมูลจริงของโปรเจกต์นี้ใส่ไว้ที่เดียวคือ `references/mica2-project-guide.md`
+
+### 2. ขั้นตอนตั้งค่าครั้งแรก (ทำครั้งเดียวต่อ clone)
+
+1. `git clone` repo นี้ แล้วเปิดด้วย Claude Code (จะเจอ prompt "trust this folder" → กด trust)
+2. เปิด [`references/mica2-project-guide.md`](references/mica2-project-guide.md) แล้วกรอกข้อมูลจริงแทน `{PLACEHOLDER}` ทุกช่อง (Jira domain/key/board, Confluence, Figma, Qase, test env URL, auth flow, ฯลฯ) — ไม่ต้องรีบกรอกครบทุกอย่างตั้งแต่แรก เจอคำถามจาก AI ระหว่างใช้งานแล้วค่อยเติมทีหลังก็ได้ (ดู [`CLAUDE.md`](CLAUDE.md) § Workspace Guide Pattern)
+3. เปิด git hook ป้องกันหลุด secret: `bash scripts/setup-hooks.sh` — ทำครั้งเดียวต่อ clone เท่านั้น หลังจากนี้ commit ที่มี URL/token จริงหลุดเข้า `skills/`/`references/`/`commands/` จะถูกบล็อกอัตโนมัติ
+
+### 3. จะแก้ skill เดิม หรือเพิ่ม skill ใหม่ ทำยังไง
+
+- **แก้ skill ที่มีอยู่:** เปิด `skills/deprecated/<name>/WORKFLOW.md` แก้เนื้อหาได้ตรงๆ (ไม่ต้อง rename/ย้ายไฟล์) ถ้ากติกาที่แก้ใช้ร่วมกันหลาย skill ให้แก้ที่ `references/*.md` แล้วลิงก์จากสกิล แทนการ copy วางซ้ำ
+- **เพิ่ม skill ใหม่ทั้งหมด:**
+  1. สร้างโฟลเดอร์ `skills/in-progress/<new-skill-name>/` พร้อม `WORKFLOW.md` (ใช้ frontmatter แบบเดียวกับสกิลอื่น — ดูตัวอย่างที่ `skills/deprecated/create-bug-workflow/WORKFLOW.md` บรรทัดบนสุด: `name` / `description` (บอกว่าใช้เมื่อไหร่ + ห้ามใช้เมื่อไหร่))
+  2. เขียนไฟล์ `commands/<new-skill>.md` คู่กัน (เอาไว้ให้เรียกตรงด้วย `/<new-skill>`)
+  3. ทดสอบจนมั่นใจ ค่อยย้ายจาก `skills/in-progress/` → `skills/deprecated/<name>/` (ชื่อโฟลเดอร์งงๆ แต่ตามธรรมเนียม repo นี้ที่นี่คือที่อยู่ของสกิล active)
+  4. เพิ่มแถวใหม่ใน [`references/skill-routing.md`](references/skill-routing.md) และในเมนูของ [`skills/helix/SKILL.md`](skills/helix/SKILL.md) + [`commands/helix.md`](commands/helix.md) ให้ผู้ใช้เรียกผ่านเมนู `/helix` ได้ด้วย
+  5. ทุก skill/command ต้องทำตาม [`references/shared-preamble.md`](references/shared-preamble.md) (ภาษาอังกฤษในแชท, ประกาศตัวก่อนเริ่ม, evidence gate ก่อนบอกว่า "เสร็จ" ฯลฯ)
+- **ก่อน commit:** ตรวจว่าไม่มี path เครื่องตัวเอง (`/Users/...`), ไม่มี issue key/URL จริงของลูกค้าอื่น, ใช้ placeholder ครบ — ไม่งั้น `scripts/hooks/pre-commit` จะ block (ดู [`CLAUDE.md`](CLAUDE.md) § Secret hygiene)
+
+---
+
+## 🙋 สำหรับผู้ใช้งาน (QA/tester ที่จะมาเรียกใช้ skill)
+
+### เริ่มต้นยังไง
+
+1. เปิดโฟลเดอร์นี้ด้วย **Claude Code** (กด trust ถ้าถามครั้งแรก) — ไม่ต้อง install อะไรเพิ่ม สกิลอยู่ในนี้หมดแล้ว
+2. พิมพ์ `/helix` แล้วกด Enter — จะเจอเมนู 5 ตัวเลือกให้เลือก work flow
+
+### วิธีเรียกใช้ — 2 แบบ
+
+**แบบที่ 1 — ผ่านเมนู `/helix` (ไม่แน่ใจว่าจะเลือกอะไร):**
+
+```
+/helix
+```
+ระบบจะถามกลับมาเป็นเมนู 1–6 ให้เลือก แล้วพิมพ์ตัวเลข หรือชื่อ workflow ตอบกลับ เช่น พิมพ์ `1` หรือ `TC FE Preparation`
+
+**แบบที่ 2 — เรียกตรงด้วยคำสั่งเฉพาะ (รู้อยู่แล้วว่าต้องการอะไร) — เร็วกว่า ข้ามเมนู:**
+
+| คำสั่ง | ใช้เมื่อไหร่ |
+|---------|-------------|
+| `/tc-fe-prep` | อยากได้ test case ฝั่ง Frontend จาก story (AC/EC) — output เป็น comment ลง Jira + ไฟล์ CSV แนบ |
+| `/tc-api-prep` | อยากได้ test case ฝั่ง API จาก spec + Swagger |
+| `/retest-bug` | มี bug ที่ dev แก้แล้ว อยาก verify ว่าแก้จริงไหม |
+| `/testing-ticket` | อยากให้รัน Playwright ทดสอบ ticket หนึ่งใบ |
+| `/create-bug` | เจอปัญหา อยากเปิด bug บน Jira/GitHub |
+
+ตัวอย่าง: พิมพ์ `/retest-bug MICA2-123` หรือแค่พิมพ์เป็นประโยคธรรมดาก็ได้ เช่น "retest bug MICA2-123 ให้หน่อย" — ระบบจะดักคำและ route ไปสกิลที่ถูกต้องให้เอง (ไม่จำเป็นต้องพิมพ์ `/` ก็ได้ ถ้าพูดชัดว่าต้องการอะไร)
+
+### สิ่งที่ต้องเตรียมก่อนเรียกแต่ละ workflow (โดยทั่วไป)
+
+- **Jira issue key หรือ URL** ของ ticket/bug ที่จะทำงานด้วย
+- ถ้าเป็น `/testing-ticket` หรือ workflow ที่ต้องเข้าระบบจริง: URL ของ test environment + username/password (ระบบจะถามถ้ายังไม่มีใน `references/mica2-project-guide.md`)
+- ถ้าเป็น `/tc-api-prep`: ลิงก์ spec หรือ Swagger/OpenAPI
+- ระบบจะถามข้อมูลที่ขาดเองระหว่างทำงาน ไม่ต้องเตรียมครบเป๊ะตั้งแต่แรก
+
+### จุดที่ต้อง confirm กับ user เสมอ (ไม่ auto ทำให้)
+
+ทุก workflow จะ**หยุดถามก่อน**ทำ action ที่กระทบของจริง เช่น ก่อนโพสต์ comment ลง Jira, ก่อนเปลี่ยน status ticket, ก่อนเปิด bug ใหม่ — AI จะสรุปให้ดูก่อนแล้วรอ user confirm ทุกครั้ง
+
+---
+
 ## Helix commands
 
 | Command | What it does |
